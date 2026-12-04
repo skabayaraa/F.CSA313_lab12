@@ -33,6 +33,7 @@ OS name: "linux", version: "6.6.87.2-microsoft-standard-wsl2", arch: "amd64", fa
 | Mermaid | GitHub-д суурилсан | MIT | FSM диаграм (README дотор) |
 | git + GitHub | — | GPL / үнэгүй | Хувилбар хянах, тайлан байршуулах |
 | `tee` (GNU coreutils) | — | GPL | Ажиллуулалт бүрийн гаралтыг `results/`-д хадгалах |
+| Claude AI (Anthropic) | — | Арилжааны үйлчилгээ | Ажлыг шалгах, алдааг илрүүлэх |
 
 > **pom.xml-ийн нэг өөрчлөлт:** Maven 3.8.7-ийн анхдагч `maven-compiler-plugin` 3.1 нь
 > `maven.compiler.release=17`-г ойлгодоггүй (`Source option 5 is no longer supported`).
