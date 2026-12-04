@@ -64,4 +64,54 @@ class GumballMachineTest {
         assertEquals(State.IDLE, m.getState());
         assertEquals(5, m.getGumballs());
     }
+
+    // ---------- READY ----------
+
+    @Test
+    void ready_insertCoin_ignored() {
+        GumballMachine m = new GumballMachine(3);
+        m.insertCoin();
+        assertFalse(m.insertCoin());
+        assertEquals(State.READY, m.getState());
+        assertEquals(3, m.getGumballs());
+    }
+
+    @Test
+    void ready_ejectCoin_goesIdle() {
+        GumballMachine m = new GumballMachine(3);
+        m.insertCoin();
+        assertTrue(m.ejectCoin());
+        assertEquals(State.IDLE, m.getState());
+        assertEquals(3, m.getGumballs());
+        assertEquals(0, m.getDispensed());
+    }
+
+    @Test
+    void ready_turnCrank_manyLeft_goesIdle() {
+        GumballMachine m = new GumballMachine(3);
+        m.insertCoin();
+        assertTrue(m.turnCrank());
+        assertEquals(State.IDLE, m.getState());
+        assertEquals(2, m.getGumballs());
+        assertEquals(1, m.getDispensed());
+    }
+
+    @Test
+    void ready_turnCrank_lastOne_goesSoldOut() {
+        GumballMachine m = new GumballMachine(1);
+        m.insertCoin();
+        assertTrue(m.turnCrank());
+        assertEquals(State.SOLD_OUT, m.getState());
+        assertEquals(0, m.getGumballs());
+        assertEquals(1, m.getDispensed());
+    }
+
+    @Test
+    void ready_refill_staysReady() {
+        GumballMachine m = new GumballMachine(3);
+        m.insertCoin();
+        assertTrue(m.refill(2));
+        assertEquals(State.READY, m.getState());
+        assertEquals(5, m.getGumballs());
+    }
 }
