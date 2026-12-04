@@ -19,11 +19,54 @@ Default locale: en, platform encoding: UTF-8
 OS name: "linux", version: "6.6.87.2-microsoft-standard-wsl2", arch: "amd64", family: "unix"
 ```
 
-Орчин: Windows 11 + WSL2 (Ubuntu 24.04), VS Code (Remote - WSL).
+## Ашигласан хэрэгслүүд
+
+| Хэрэгсэл | Хувилбар | Лиценз | Юунд ашигласан |
+|---|---|---|---|
+| Ubuntu (WSL2) | 24.04 | GPL / үнэгүй | Ажлын орчин (Windows 11 дээр) |
+| VS Code + Remote - WSL | — | MIT (код) | Код бичих, WSL дээрх `lab12` хавтсыг нээх |
+| OpenJDK | 21.0.12.1 | GPLv2+CE | Java компайл, ажиллуулах (`release=17`) |
+| Apache Maven | 3.8.7 | Apache 2.0 | Build, `mvn test` |
+| maven-compiler-plugin | 3.13.0 | Apache 2.0 | `release=17`-г зөв ойлгуулах |
+| maven-surefire-plugin | 3.2.5 | Apache 2.0 | JUnit 5 тест ажиллуулах |
+| JUnit 5 (Jupiter) | 5.10.2 | EPL 2.0 | Шилжилтийн тестүүд, checker-ийг JUnit тест болгох |
+| Mermaid | GitHub-д суурилсан | MIT | FSM диаграм (README дотор) |
+| git + GitHub | — | GPL / үнэгүй | Хувилбар хянах, тайлан байршуулах |
+| `tee` (GNU coreutils) | — | GPL | Ажиллуулалт бүрийн гаралтыг `results/`-д хадгалах |
 
 > **pom.xml-ийн нэг өөрчлөлт:** Maven 3.8.7-ийн анхдагч `maven-compiler-plugin` 3.1 нь
 > `maven.compiler.release=17`-г ойлгодоггүй (`Source option 5 is no longer supported`).
 > Иймд `maven-compiler-plugin` 3.13.0-г pom.xml-д тогтоосон (тусдаа "Build:" commit). `src/main` өөрчлөгдөөгүй.
+
+## Төслийн бүтэц ба ажиллуулах
+
+```
+lab12/
+├── .gitignore                 # target/, IDE хавтсууд
+├── pom.xml                    # JUnit 5, compiler 3.13.0, surefire 3.2.5
+├── README.md
+├── results/                   # ажиллуулалт бүрийн бүтэн гаралт (5 файл)
+└── src/
+    ├── main/java/mn/edu/must/sqat/GumballMachine.java      # FSM (D2-т засагдсан)
+    └── test/java/mn/edu/must/sqat/
+        ├── GumballMachineTest.java   # Хэсэг B: 16 шилжилтийн тест + D1 регресс тест
+        └── ExplorerTest.java         # Хэсэг C: bounded model checker
+```
+
+```bash
+git clone https://github.com/skabayaraa/F.CSA313_lab12.git
+cd F.CSA313_lab12
+mvn clean test                    # 18 тест, бүгд ногоон
+mvn test -Dtest=ExplorerTest      # зөвхөн checker: 4095 дараалал, 0 зөрчил
+```
+
+| Нотолгооны файл | Хэзээ үүссэн | Гол тоо |
+|---|---|---|
+| `results/mvn-test-B.txt` | Хэсэг B, засварын өмнө | Tests run: 16, Failures: 0 |
+| `results/checker-bug.txt` | Хэсэг C, засварын өмнө | 4095 дараалал, 196 зөрчил — BUILD FAILURE |
+| `results/mvn-test-regression-red.txt` | D1, засварын өмнө | Tests run: 17, Failures: 1 |
+| `results/checker-clean.txt` | D2, засварын дараа | 4095 дараалал, 0 зөрчил |
+| `results/mvn-test-final.txt` | Эцсийн шалгалт | Tests run: 18, Failures: 0 |
 
 ---
 
@@ -134,7 +177,7 @@ Shortest counterexample: gumballs=1, sequence=[insertCoin, turnCrank] (length 2)
 зөвхөн очих төлөв (`SOLD_OUT`), буцаах утга, үлдэгдэл (0), dispensed (1)-ийг assert хийсэн бөгөөд
 `hasCoin`-ийг шалгаагүй. Шилжилтийн хамралт "шилжилтийг ажиллуулсан" гэдгийг хэмждэг болохоос
 "шилжилтийн дараа бүх төлөв зөв" гэдгийг хэмждэггүй; харин checker нь шилжилт бүрийн дараа БҮХ
-инвариантыг шалгадаг тул тестийн хүн санахгүй орхисон талбарыг ч барьсан.
+инвариантыг шалгадаг тул тест бичихдээ санаагүй орхисон талбарыг ч барьсан.
 
 ---
 
@@ -198,3 +241,20 @@ mvn -B clean test 2>&1 | tee results/mvn-test-final.txt
 төлвийг (дарааллыг биш) давхардалгүй, их хэмжээгээр хайж, гүний хязгаарыг бидний 5-аас хамаагүй
 томруулдаг бөгөөд сөрөг жишээний trace-ийг өөрөө гаргана. Мөн зэрэгцээ процесс, liveness ("эцэстээ бохь
 гарна") зэрэг бидний checker огт шалгаж чадахгүй шинж чанаруудыг шалгах боломжтой болгодог.
+
+---
+
+## Ажлын явц (git log)
+
+| Шат | Commit |
+|---|---|
+| Starter | `Starter` — өөрчлөлтгүй starter код |
+| Build | `pom.xml`-д `maven-compiler-plugin` 3.13.0 |
+| B | IDLE тестүүд (6) → READY тестүүд (11) → SOLD_OUT ба `refill(n<=0)` (16) → `results/mvn-test-B.txt` |
+| C | checker-ийн араг (I1–I3) → гүн 5 хүртэлх бүрэн хайлт + `results/checker-bug.txt` |
+| D1 | регресс тест + `results/mvn-test-regression-red.txt` (улаан) |
+| D2 | `turnCrank` засвар + `results/checker-clean.txt` (`src/main` зөвхөн энд) |
+| D | `results/mvn-test-final.txt` (18 ногоон) |
+| Тайлан | README (A, B, C, D, дүгнэлт), эцсийн дахин шалгалт |
+
+`git diff Starter HEAD -- src/main` нь зөвхөн D2-ийн 1 мөрийн засварыг харуулна.
