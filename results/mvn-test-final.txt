@@ -36,7 +36,7 @@ Violating sequences    : 0
 Shortest counterexample: none
 [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in mn.edu.must.sqat.ExplorerTest
 [INFO] Running mn.edu.must.sqat.GumballMachineTest
-[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in mn.edu.must.sqat.GumballMachineTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in mn.edu.must.sqat.GumballMachineTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -45,6 +45,6 @@ Shortest counterexample: none
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  2.060 s
-[INFO] Finished at: 2026-12-04T17:19:00+08:00
+[INFO] Total time:  2.777 s
+[INFO] Finished at: 2026-12-04T18:07:15+08:00
 [INFO] ------------------------------------------------------------------------
